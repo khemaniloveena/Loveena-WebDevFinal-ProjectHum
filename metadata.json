@@ -1,0 +1,6 @@
+{
+  "name": "Project Hum — Farm-to-Table Café, Mumbai",
+  "description": "Project Hum is Mumbai's conscious farm-to-table health food kitchen in Bandra West and Versova, serving scratch-made bowls, salads, wraps, and ceremonial matcha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
