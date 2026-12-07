@@ -12,10 +12,48 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-CSBJnDxy.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DHmLfIO_.css">
+    <script type="module" crossorigin src="./assets/index-D-Qz9r6R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1VOfdED.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var entry = document.querySelector('script[src="/src/main.tsx"]');
+        if (!entry) return;
+        if (window.location.hostname.endsWith('.run.app') || window.location.port === '3000') return;
+
+        var redirected = false;
+        function tryDocsFallback() {
+          if (redirected) return;
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+
+          var path = window.location.pathname;
+          var base = (path.endsWith('/') || path.endsWith('.html'))
+            ? window.location.href
+            : window.location.origin + path + '/' + window.location.search + window.location.hash;
+          var docsBase = new URL('./docs/', base).href;
+
+          fetch(new URL('index.html', docsBase).href, { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok && !redirected) {
+                redirected = true;
+                window.location.replace(docsBase + window.location.search + window.location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+
+        entry.addEventListener('error', tryDocsFallback);
+        if (window.__humEntryFailed) {
+          tryDocsFallback();
+        } else {
+          window.addEventListener('load', function () {
+            setTimeout(tryDocsFallback, 800);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
